@@ -1,0 +1,32 @@
+name: Build VST3 (Windows)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake -B build -G "Visual Studio 17 2022" -A x64
+      - name: Build
+        run: cmake --build build --config Release --target DynamicQ1_VST3 --parallel
+      - name: Package VST3
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist | Out-Null
+          Copy-Item -Recurse "build/DynamicQ1_artefacts/Release/VST3/Arsiix Dynamic Q1.vst3" dist/
+      - name: Build Installer (.exe)
+        shell: pwsh
+        run: |
+          $iscc = "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path $iscc)) {
+            choco install innosetup -y --no-progress
+          }
+          & $iscc installer/ArsiixDynamicQ1.iss
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Arsiix-Dynamic-Q1-Windows
+          path: dist
