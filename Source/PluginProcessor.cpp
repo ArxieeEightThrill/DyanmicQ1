@@ -433,16 +433,67 @@ const std::vector<Preset>& DynamicQ1Processor::presets()
         auto add = [&] (const char* name, auto&& edit) { Preset p { juce::String::fromUTF8 (name), init() }; edit (p.bands); v.push_back (std::move (p)); };
 
         add ("Init", [] (auto&) {});
+
+        // ---------- Vocal ----------
+        add ("Vocal \xE2\x80\xA2 Modern Pop Polish", [] (auto& b)
+        {
+            b[0] = { LowCut,    85.f,   0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,      210.f, -1.2f, 1.4f,  1, true, true,  -22.f, -3.5f, 15.f, 110.f, 0 };
+            b[2] = { Bell,      460.f, -1.5f, 1.8f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Bell,      3200.f, 1.5f, 1.1f,  1, true, true,  -28.f,  2.5f, 10.f, 90.f, 1 };
+            b[4] = { Bell,      6800.f,-0.5f, 3.8f,  1, true, true,  -27.f, -4.5f, 2.f,  55.f, 0 };
+            b[5] = { HighShelf, 11500.f,2.2f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
         add ("Vocal \xE2\x80\xA2 Resonance Tamer", [] (auto& b)
         {
             b[1].gain = 1.5f; b[3].gain = 2.2f; b[4].gain = -1.5f; b[5].gain = 2.5f;
             b[2].gain = -2.8f; b[2].dyn = true; b[2].thr = -24.f; b[2].range = -4.f; b[2].atk = 12.f; b[2].rel = 95.f;
         });
-        add ("Bass \xE2\x80\xA2 Tight Low End", [] (auto& b)
+        add ("Vocal \xE2\x80\xA2 De-Harsh & De-Ess", [] (auto& b)
         {
-            b[0].freq = 30.f; b[1].freq = 60.f; b[1].gain = 2.f; b[1].q = 0.8f;
-            b[2].freq = 250.f; b[2].gain = -3.f; b[2].q = 1.2f; b[2].dyn = true; b[2].thr = -20.f; b[2].range = -3.f;
-            b[3].freq = 800.f; b[3].gain = -2.f; b[4].freq = 2500.f; b[4].gain = 1.5f; b[5].freq = 8000.f; b[5].gain = 1.f;
+            b[0].freq = 90.f; b[0].slope = 1;
+            b[2] = { Bell,      2900.f,-1.0f, 3.0f, 1, true, true, -26.f, -4.5f, 5.f,  80.f, 0 };
+            b[3] = { Bell,      6500.f, 0.0f, 4.2f, 1, true, true, -28.f, -5.0f, 1.5f, 55.f, 0 };
+            b[4] = { Bell,      9200.f, 0.0f, 3.2f, 1, true, true, -29.f, -3.5f, 2.f,  60.f, 0 };
+            b[5].freq = 12000.f; b[5].gain = 1.5f;
+        });
+        add ("Vocal \xE2\x80\xA2 Warm & Intimate (Upward)", [] (auto& b)
+        {
+            b[0].freq = 75.f;
+            b[1] = { Bell,      180.f,  0.5f, 1.2f, 1, true, true, -26.f,  3.0f, 18.f, 140.f, 1 };
+            b[2] = { Bell,      420.f, -1.8f, 1.6f, 1, true, false,-24.f, -6.f,  12.f, 95.f,  0 };
+            b[3] = { Bell,      2800.f, 0.8f, 1.2f, 1, true, true, -28.f,  2.5f, 12.f, 100.f, 1 };
+            b[4] = { Bell,      6200.f, 0.0f, 3.5f, 1, true, true, -26.f, -3.0f, 3.f,  65.f,  0 };
+            b[5] = { HighShelf, 10000.f,1.5f, 0.71f,1, true, false,-24.f, -6.f,  12.f, 95.f,  0 };
+        });
+        add ("Vocal \xE2\x80\xA2 Radio / Telephone", [] (auto& b)
+        {
+            b[0] = { LowCut,  380.f,  0.f, 0.71f, 2, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,    750.f,  2.0f, 1.2f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Bell,    1300.f, 4.5f, 1.4f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Bell,    2400.f, 1.5f, 2.0f, 1, true, true,  -22.f, -4.f, 6.f,  75.f, 0 };
+            b[4].on = false;
+            b[5] = { HighCut, 3600.f, 0.f, 0.71f, 2, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+
+        // ---------- Drums & Percussion ----------
+        add ("Drums \xE2\x80\xA2 Punchy Kick", [] (auto& b)
+        {
+            b[0] = { LowCut,  28.f,   0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,    55.f,   2.5f, 1.2f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Bell,    190.f, -2.5f, 1.5f,  1, true, true,  -20.f, -3.5f, 6.f, 90.f, 0 };
+            b[3] = { Bell,    420.f, -3.0f, 1.8f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[4] = { Bell,    3800.f, 3.0f, 1.4f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[5] = { HighCut, 14000.f,0.f,  0.71f, 0, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+        add ("Drums \xE2\x80\xA2 Snare Crack & Body", [] (auto& b)
+        {
+            b[0] = { LowCut,    95.f,   0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,      190.f,  2.2f, 1.6f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Bell,      480.f, -1.5f, 2.8f,  1, true, true,  -22.f, -4.0f, 4.f, 100.f, 0 };
+            b[3] = { Bell,      950.f, -1.0f, 3.2f,  1, true, true,  -24.f, -3.5f, 4.f, 85.f,  0 };
+            b[4] = { Bell,      3200.f, 2.5f, 1.2f,  1, true, false, -24.f, -6.f, 12.f, 95.f,  0 };
+            b[5] = { HighShelf, 8500.f, 2.0f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f,  0 };
         });
         add ("Drums \xE2\x80\xA2 Box Remover", [] (auto& b)
         {
@@ -450,19 +501,144 @@ const std::vector<Preset>& DynamicQ1Processor::presets()
             b[2].freq = 400.f; b[2].gain = -3.f; b[2].q = 1.8f; b[2].dyn = true; b[2].thr = -22.f; b[2].range = -3.f; b[2].atk = 8.f; b[2].rel = 120.f;
             b[3].freq = 3000.f; b[3].gain = 2.f; b[5].freq = 10000.f; b[5].gain = 2.f;
         });
+        add ("Drums \xE2\x80\xA2 Cymbals & Overhead Silk", [] (auto& b)
+        {
+            b[0] = { LowCut,    160.f,  0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,      420.f, -1.5f, 1.2f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Bell,      3600.f,-0.5f, 2.6f,  1, true, true,  -25.f, -4.0f, 3.f, 70.f, 0 };
+            b[3] = { Bell,      6400.f,-0.5f, 2.8f,  1, true, true,  -26.f, -4.0f, 2.f, 65.f, 0 };
+            b[4].on = false;
+            b[5] = { HighShelf, 12000.f,1.5f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+        add ("Drums \xE2\x80\xA2 Drum Bus Glue (Dynamic)", [] (auto& b)
+        {
+            b[0] = { LowCut,    25.f,   0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { LowShelf,  65.f,   1.5f, 0.75f, 1, true, true,  -18.f, -2.5f, 15.f, 120.f, 0 };
+            b[2] = { Bell,      260.f, -1.5f, 1.4f,  1, true, true,  -20.f, -3.0f, 10.f, 110.f, 0 };
+            b[3] = { Bell,      2200.f, 0.8f, 1.1f,  1, true, true,  -24.f,  2.0f, 8.f,  90.f,  1 };
+            b[4] = { Bell,      6500.f, 0.0f, 2.2f,  1, true, true,  -24.f, -2.5f, 3.f,  65.f,  0 };
+            b[5] = { HighShelf, 10500.f,1.5f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f,  0 };
+        });
+
+        // ---------- Bass & 808 ----------
+        add ("Bass \xE2\x80\xA2 Tight Low End", [] (auto& b)
+        {
+            b[0].freq = 30.f; b[1].freq = 60.f; b[1].gain = 2.f; b[1].q = 0.8f;
+            b[2].freq = 250.f; b[2].gain = -3.f; b[2].q = 1.2f; b[2].dyn = true; b[2].thr = -20.f; b[2].range = -3.f;
+            b[3].freq = 800.f; b[3].gain = -2.f; b[4].freq = 2500.f; b[4].gain = 1.5f; b[5].freq = 8000.f; b[5].gain = 1.f;
+        });
+        add ("Bass \xE2\x80\xA2 808 Sub & Growl", [] (auto& b)
+        {
+            b[0] = { LowCut,  26.f,   0.f,  0.71f, 2, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,    48.f,   2.2f, 1.1f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Bell,    95.f,   0.0f, 1.6f,  1, true, true,  -16.f, -3.5f, 12.f, 130.f, 0 };
+            b[3] = { Bell,    280.f, -2.2f, 1.4f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[4] = { Bell,    900.f,  2.5f, 1.2f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[5] = { HighCut, 6500.f, 0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+        add ("Bass \xE2\x80\xA2 Finger / Pick Articulation", [] (auto& b)
+        {
+            b[0].freq = 35.f;
+            b[1] = { LowShelf, 75.f,   1.0f, 0.8f, 1, true, true, -18.f, -3.0f, 18.f, 150.f, 0 };
+            b[2] = { Bell,     220.f, -2.0f, 1.5f, 1, true, false,-24.f, -6.f,  12.f, 95.f,  0 };
+            b[3] = { Bell,     1600.f, 1.5f, 1.3f, 1, true, true, -24.f,  2.5f, 8.f,  85.f,  1 };
+            b[4] = { Bell,     4200.f,-1.0f, 2.5f, 1, true, true, -25.f, -3.5f, 4.f,  70.f,  0 };
+            b[5] = { HighCut,  9000.f, 0.f,  0.71f,0, true, false,-24.f, -6.f,  12.f, 95.f,  0 };
+        });
+
+        // ---------- Guitar & Keys ----------
+        add ("Guitar \xE2\x80\xA2 Acoustic Shimmer", [] (auto& b)
+        {
+            b[0] = { LowCut,    80.f,   0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,      165.f, -1.5f, 1.8f,  1, true, true,  -22.f, -4.0f, 12.f, 120.f, 0 };
+            b[2] = { Bell,      340.f, -1.2f, 1.2f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Bell,      3200.f, 1.8f, 1.1f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[4] = { Bell,      6500.f, 0.0f, 3.2f,  1, true, true,  -26.f, -4.0f, 3.f,  60.f, 0 };
+            b[5] = { HighShelf, 11000.f,2.2f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+        add ("Guitar \xE2\x80\xA2 Electric Mix-Ready", [] (auto& b)
+        {
+            b[0] = { LowCut,  90.f,   0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,    160.f, -1.0f, 1.6f,  1, true, true,  -20.f, -3.5f, 10.f, 100.f, 0 };
+            b[2] = { Bell,    420.f, -1.5f, 1.3f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Bell,    1450.f, 1.8f, 1.1f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[4] = { Bell,    4600.f,-1.0f, 2.8f,  1, true, true,  -24.f, -4.0f, 4.f,  75.f, 0 };
+            b[5] = { HighCut, 8500.f, 0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+        add ("Keys \xE2\x80\xA2 Grand Piano Clarity", [] (auto& b)
+        {
+            b[0] = { LowCut,    45.f,   0.f,  0.71f, 0, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,      240.f, -1.2f, 1.3f,  1, true, true,  -22.f, -3.0f, 15.f, 130.f, 0 };
+            b[2] = { Bell,      650.f, -0.8f, 1.2f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Bell,      2600.f, 1.0f, 1.1f,  1, true, true,  -26.f,  2.0f, 12.f, 100.f, 1 };
+            b[4].on = false;
+            b[5] = { HighShelf, 10000.f,1.5f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+        add ("Synth \xE2\x80\xA2 Lush Pad Pocket", [] (auto& b)
+        {
+            b[0] = { LowCut,    110.f,  0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,      250.f, -1.5f, 1.3f,  1, true, true,  -22.f, -3.0f, 20.f, 160.f, 0 };
+            b[2] = { Bell,      1800.f,-2.2f, 1.1f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Bell,      5500.f,-0.5f, 2.2f,  1, true, true,  -26.f, -3.0f, 8.f,  110.f, 0 };
+            b[4].on = false;
+            b[5] = { HighShelf, 12000.f,1.8f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+
+        // ---------- Master & Bus ----------
         add ("Master \xE2\x80\xA2 Gentle Smile", [] (auto& b)
         {
             b[0].freq = 25.f; b[1].freq = 60.f; b[1].gain = 1.f;
             b[2].freq = 300.f; b[2].gain = -1.f; b[2].q = 0.8f; b[3].freq = 1200.f;
             b[4].freq = 4000.f; b[4].gain = 0.5f; b[4].q = 0.8f; b[5].freq = 12000.f; b[5].gain = 1.5f;
         });
-        add ("Vocal \xE2\x80\xA2 De-Harsh", [] (auto& b)
+        add ("Master \xE2\x80\xA2 Dynamic Tonal Balance", [] (auto& b)
         {
-            b[0].freq = 80.f;
-            b[2].freq = 3200.f; b[2].gain = -1.f; b[2].q = 3.f; b[2].dyn = true; b[2].thr = -26.f; b[2].range = -5.f; b[2].atk = 5.f; b[2].rel = 80.f;
-            b[3].freq = 6500.f; b[3].gain = 0.f; b[3].q = 4.f; b[3].dyn = true; b[3].thr = -28.f; b[3].range = -4.f; b[3].atk = 2.f; b[3].rel = 60.f;
-            b[5].freq = 11000.f; b[5].gain = 1.5f;
+            b[0] = { LowCut,    22.f,   0.f,  0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { LowShelf,  55.f,   0.8f, 0.71f, 1, true, true,  -18.f, -2.0f, 20.f, 140.f, 0 };
+            b[2] = { Bell,      240.f, -0.8f, 1.1f,  1, true, true,  -20.f, -2.0f, 15.f, 120.f, 0 };
+            b[3] = { Bell,      2500.f, 0.5f, 0.9f,  1, true, true,  -24.f,  1.2f, 15.f, 120.f, 1 };
+            b[4] = { Bell,      5800.f, 0.0f, 2.0f,  1, true, true,  -22.f, -2.2f, 5.f,  80.f,  0 };
+            b[5] = { HighShelf, 13000.f,1.2f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f,  0 };
         });
+        add ("Master \xE2\x80\xA2 Club / EDM Tightness", [] (auto& b)
+        {
+            b[0] = { LowCut,    28.f,   0.f,  0.71f, 2, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Bell,      50.f,   1.5f, 1.1f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Bell,      180.f, -1.2f, 1.3f,  1, true, true,  -18.f, -2.5f, 10.f, 100.f, 0 };
+            b[3] = { Bell,      1500.f, 0.8f, 0.9f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[4] = { Bell,      7500.f, 0.0f, 2.2f,  1, true, true,  -22.f, -2.5f, 3.f,  65.f, 0 };
+            b[5] = { HighShelf, 14000.f,1.5f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+        add ("Master \xE2\x80\xA2 Warm Analog Tilt", [] (auto& b)
+        {
+            b[0] = { LowCut,    20.f,   0.f,  0.71f, 0, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { LowShelf,  90.f,   1.2f, 0.65f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Bell,      350.f, -0.8f, 0.9f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Bell,      1200.f, 0.5f, 0.8f,  1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[4] = { Bell,      4500.f, 0.0f, 1.8f,  1, true, true,  -22.f, -2.0f, 6.f, 90.f, 0 };
+            b[5] = { HighShelf, 10000.f,-0.8f,0.65f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+        });
+
+        // ---------- Utility / Surgical ----------
+        add ("Utility \xE2\x80\xA2 Hum Remover (50/60Hz)", [] (auto& b)
+        {
+            b[0] = { LowCut, 25.f,  0.f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { Notch,  50.f,  0.f, 12.0f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[2] = { Notch,  60.f,  0.f, 12.0f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[3] = { Notch,  100.f, 0.f, 12.0f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[4] = { Notch,  120.f, 0.f, 12.0f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[5].on = false;
+        });
+        add ("Utility \xE2\x80\xA2 Upward Detail Enhancer", [] (auto& b)
+        {
+            b[0] = { LowCut,    25.f,   0.f, 0.71f, 1, true, false, -24.f, -6.f, 12.f, 95.f, 0 };
+            b[1] = { LowShelf,  85.f,   0.f, 0.71f, 1, true, true,  -26.f,  2.5f, 18.f, 140.f, 1 };
+            b[2] = { Bell,      2400.f, 0.f, 1.0f,  1, true, true,  -28.f,  3.0f, 12.f, 100.f, 1 };
+            b[3] = { Bell,      5500.f, 0.f, 1.2f,  1, true, true,  -28.f,  2.5f, 10.f, 90.f,  1 };
+            b[4].on = false;
+            b[5] = { HighShelf, 11000.f,0.f, 0.71f, 1, true, true,  -30.f,  2.5f, 10.f, 90.f,  1 };
+        });
+
         return v;
     }();
     return list;
